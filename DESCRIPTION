@@ -1,0 +1,33 @@
+Package: xtdpdbias
+Type: Package
+Title: Bias-Corrected and Likelihood Estimators for Dynamic Panel Data
+Version: 1.0.0
+Date: 2026-12-04
+Authors@R: person("Muhammad Abdullah", "Alkhalaf", email = "muhammedalkhalaf@gmail.com",
+    role = c("aut", "cre", "cph"),
+    comment = c(ORCID = "0009-0002-2677-9246"))
+Description: Estimators for linear and nonlinear panel data models with
+    fixed effects whose maximum likelihood or least-squares estimates are
+    biased when the number of time periods is small. Provides the
+    bias-corrected least-squares dummy variable estimator of Kiviet (1995)
+    <doi:10.1016/0304-4076(94)01643-E>, Bun and Kiviet (2003)
+    <doi:10.1016/S0165-1765(02)00299-9> and Bruno (2005)
+    <doi:10.1016/j.econlet.2005.01.005> with bootstrap standard errors; the
+    bias-corrected method of moments estimator of Breitung, Kripfganz and
+    Hayakawa (2022) <doi:10.1016/j.ecosta.2021.07.001> with fixed, random
+    or hybrid effects and higher-order dynamics; the quasi-maximum
+    likelihood estimators of Bhargava and Sargan (1983) <doi:10.2307/1912110>
+    and Hsiao, Pesaran and Tahmiscioglu (2002)
+    <doi:10.1016/S0304-4076(01)00143-9> as described by Kripfganz (2016)
+    <doi:10.1177/1536867X1601600411>; and the split-panel jackknife of
+    Dhaene and Jochmans (2015) <doi:10.1093/restud/rdv007> for linear,
+    binary choice, count and duration models following Sun and Dhaene
+    (2019) <doi:10.1177/1536867X19854016>.
+License: GPL-3
+Encoding: UTF-8
+LazyData: true
+Depends: R (>= 3.5.0)
+Imports: stats
+Suggests: testthat (>= 3.0.0)
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.2

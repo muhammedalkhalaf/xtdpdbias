@@ -1,0 +1,7 @@
+^.*\.Rproj$
+^\.Rproj\.user$
+^README\.md$
+^cran-comments\.md$
+^\.git$
+^\.github$
+^\.zenodo\.json$

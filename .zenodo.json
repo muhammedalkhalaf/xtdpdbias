@@ -1,0 +1,21 @@
+{
+    "title": "xtdpdbias: Bias-Corrected and Likelihood Estimators for Dynamic Panel Data",
+    "creators": [
+        {
+            "name": "Alkhalaf, Muhammad Abdullah",
+            "orcid": "0009-0002-2677-9246",
+            "affiliation": "Rufyq Elngeh for Academic and Business Services"
+        }
+    ],
+    "license": "GPL-3.0",
+    "upload_type": "software",
+    "access_right": "open",
+    "keywords": ["R", "panel data", "dynamic panel", "bias correction", "LSDVC", "quasi-maximum likelihood", "split-panel jackknife", "fixed effects"],
+    "related_identifiers": [
+        {
+            "identifier": "https://cran.r-project.org/package=xtdpdbias",
+            "relation": "isSupplementTo",
+            "scheme": "url"
+        }
+    ]
+}
