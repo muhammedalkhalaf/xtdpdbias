@@ -1,5 +1,7 @@
 # xtdpdbias
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24960377.svg)](https://doi.org/10.5281/zenodo.24960377)
+
 Bias-corrected and likelihood-based estimators for dynamic panel data
 models with fixed effects and a short time dimension:
 
