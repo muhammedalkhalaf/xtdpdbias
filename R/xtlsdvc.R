@@ -19,7 +19,8 @@
 #'
 #' @param formula a formula \code{y ~ x1 + x2}; the lagged dependent
 #'   variable is added by the function and must not be included.
-#' @param data a data frame.
+#' @param data a data frame. Lags are matched on the time value; units with
+#'   gaps in time and rows with missing values give a warning.
 #' @param index character vector with the names of the unit and time
 #'   variables.
 #' @param initial initial estimator: \code{"ah"}, \code{"ab"}, \code{"bb"}
@@ -32,8 +33,9 @@
 #'   coefficient of the lagged dependent variable, the coefficients of the
 #'   regressors (in the order of the formula) and, as last element, the
 #'   error variance.
-#' @param seed seed for the bootstrap; \code{NULL} keeps the current state
-#'   of the random number generator.
+#' @param seed seed for the bootstrap; the state of the random number
+#'   generator is restored afterwards. With \code{NULL} the current state is
+#'   used.
 #'
 #' @return An object of class \code{"xtdpdbias"} with elements
 #'   \code{coefficients}, \code{vcov}, \code{coef_lsdv}, \code{vcov_lsdv},
@@ -84,6 +86,7 @@ xtlsdvc <- function(formula, data, index, initial = c("ah", "ab", "bb", "my"),
   y <- .lhs_vector(formula, d)
   X <- .rhs_matrix(formula, d)
   dep <- .depname(formula)
+  .warn_gaps(id, tt, stats::complete.cases(y, X))
   ly <- .lagk(y, id, tt, 1L)
   if (all(abs(.diff1(y, id, tt)[!is.na(ly)]) < 1e-14, na.rm = TRUE))
     stop("the dependent variable may not be time-invariant", call. = FALSE)
@@ -117,7 +120,7 @@ xtlsdvc <- function(formula, data, index, initial = c("ah", "ab", "bb", "my"),
   V <- matrix(0, length(b), length(b), dimnames = list(nm, nm))
   boot <- NULL
   if (vcov > 1L) {
-    if (!is.null(seed)) set.seed(seed)
+    if (!is.null(seed)) .local_seed(seed)
     boot <- .lsdvc_boot(y, X, id, tt, initial, bias, my, b, fit$sigma, vcov)
     V <- stats::cov(boot)
     dimnames(V) <- list(nm, nm)

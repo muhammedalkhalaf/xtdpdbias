@@ -19,7 +19,8 @@ xtlsdvc(
 \item{formula}{a formula \code{y ~ x1 + x2}; the lagged dependent
 variable is added by the function and must not be included.}
 
-\item{data}{a data frame.}
+\item{data}{a data frame. Lags are matched on the time value; units with
+gaps in time and rows with missing values give a warning.}
 
 \item{index}{character vector with the names of the unit and time
 variables.}
@@ -38,8 +39,9 @@ coefficient of the lagged dependent variable, the coefficients of the
 regressors (in the order of the formula) and, as last element, the
 error variance.}
 
-\item{seed}{seed for the bootstrap; \code{NULL} keeps the current state
-of the random number generator.}
+\item{seed}{seed for the bootstrap; the state of the random number
+generator is restored afterwards. With \code{NULL} the current state is
+used.}
 }
 \value{
 An object of class \code{"xtdpdbias"} with elements

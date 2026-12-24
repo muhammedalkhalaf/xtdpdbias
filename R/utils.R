@@ -95,3 +95,29 @@
   rownames(out) <- names(b)
   out
 }
+
+## Report gaps in time and missing values inside the units. The estimators
+## match lags on the time value, so the affected rows are left out.
+.warn_gaps <- function(id, tt, ok) {
+  gap <- tapply(tt, id, function(v) any(diff(v) > 1))
+  if (any(gap))
+    warning(sum(gap), " unit(s) have gaps in the time variable; rows whose lag is ",
+            "missing are not used", call. = FALSE)
+  if (any(!ok))
+    warning(sum(!ok), " row(s) have missing values; they, and rows whose lag needs ",
+            "them, are not used", call. = FALSE)
+  invisible(NULL)
+}
+
+## Set a seed for the calling function and restore the state of the random
+## number generator when that function ends.
+.local_seed <- function(seed, envir = parent.frame()) {
+  old <- if (exists(".Random.seed", envir = globalenv(), inherits = FALSE))
+    get(".Random.seed", envir = globalenv(), inherits = FALSE)
+  restore <- function() {
+    if (is.null(old)) rm(".Random.seed", envir = globalenv())
+    else assign(".Random.seed", old, envir = globalenv())
+  }
+  do.call("on.exit", list(as.call(list(restore)), add = TRUE), envir = envir)
+  set.seed(seed)
+}

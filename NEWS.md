@@ -1,3 +1,8 @@
+# xtdpdbias 1.0.1
+
+* `xtlsdvc()`: a warning reports units with gaps in the time variable and rows with missing values. The affected rows were already left out, without a message; the estimates do not change.
+* `xtlsdvc()`: `seed` no longer changes the state of the random number generator of the session.
+
 # xtdpdbias 1.0.0
 
 * First release.
